@@ -1174,6 +1174,7 @@
       // Helper function to render arrays both onto the web page tabs and the personalizer inputs
       function renderDynamicLists() {
         // 1. Render Principal Sponsors (Tab 1) � 3D orbiting name projection
+        sponsorsList = normalizeSponsors(sponsorsList);
         renderSponsorsOrbit();
 
         // 2. Render Groomsmen (Tab 2)
