@@ -1172,6 +1172,20 @@
       let flowergirlsList = [...DEFAULT_FLOWERGIRLS];
 
       // Helper function to render arrays both onto the web page tabs and the personalizer inputs
+      function normalizeSponsors(list) {
+        const fixes = {
+          "DR. ADYVIER LOBATON": "DR. ADYBIER LOBATON",
+          "MRS. HONEYLET FAUSTRILLA": "MRS. HONEYLET FAUSTORILLA"
+        };
+        let out = (Array.isArray(list) ? list : []).map((n) => fixes[String(n).trim()] || String(n).trim()).filter(Boolean);
+        if (!out.includes("DR. JUDITH RABACAL")) out.push("DR. JUDITH RABACAL");
+        const order = new Map(DEFAULT_SPONSORS.map((n, i) => [n, i]));
+        out.sort((a, b) => (order.has(a) && order.has(b)) ? order.get(a) - order.get(b) : String(a).localeCompare(String(b)));
+        // de-dupe while preserving order
+        out = out.filter((n, i) => out.indexOf(n) === i);
+        return out.length ? out : [...DEFAULT_SPONSORS];
+      }
+
       function renderDynamicLists() {
         // 1. Render Principal Sponsors (Tab 1) � 3D orbiting name projection
         sponsorsList = normalizeSponsors(sponsorsList);
