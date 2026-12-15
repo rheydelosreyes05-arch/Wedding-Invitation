@@ -888,16 +888,17 @@
 
       .sponsors-list-btn {
         -webkit-tap-highlight-color: transparent;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.16em;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: #6b1d2f;
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid rgba(212, 175, 55, 0.45);
+        color: #5a1626;
+        background: #fffaf3;
+        border: 1px solid rgba(107, 29, 47, 0.28);
         border-radius: 999px;
-        padding: 9px 20px;
+        padding: 10px 22px;
         cursor: pointer;
+        box-shadow: 0 2px 8px rgba(44,48,46,0.08);
         transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
       }
       .sponsors-list-btn:hover { background: #6b1d2f; color: #f7f0e3; border-color: #6b1d2f; }
@@ -906,21 +907,27 @@
       .sponsors-list {
         list-style: none;
         margin: 16px auto 0;
-        padding: 0;
+        padding: 14px 16px;
         max-width: 46rem;
         display: grid;
         grid-template-columns: 1fr;
         gap: 2px 26px;
+        background: rgba(255, 251, 245, 0.98);
+        border: 1px solid rgba(212, 175, 55, 0.28);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(44, 48, 46, 0.08);
       }
-      .sponsors-list[hidden] { display: none; }
+      .sponsors-list[hidden] { display: none !important; }
       .sponsors-list li {
         font-family: 'Playfair Display', serif;
-        font-size: 13px;
-        letter-spacing: 0.02em;
-        color: #2c302e;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: #1f1a17;
         text-align: center;
-        padding: 5px 0;
-        border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+        padding: 8px 6px;
+        border-bottom: 1px solid rgba(107, 29, 47, 0.12);
+        line-height: 1.45;
       }
 
       @media (max-width: 767px) {
